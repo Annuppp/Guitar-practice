@@ -1,0 +1,25 @@
+```gitignore
+.vercel
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Local environment variables
+.env
+.env.*
+!.env.example
+
+# Development and runtime logs
+*.log
+*.err
+work/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+```

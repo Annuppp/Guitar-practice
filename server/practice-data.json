@@ -1,0 +1,119 @@
+{
+  "songs": [
+    {
+      "id": "song-1",
+      "name": "Awaz - Albatross",
+      "guitarProgress": "Done",
+      "lyricsProgress": "Done",
+      "jammedWithBand": "Yes",
+      "lastPracticed": "2026-10-28",
+      "goal": "Smooth the chord changes at chorus",
+      "notes": "Orginal song pratice",
+      "links": []
+    },
+    {
+      "id": "song-2",
+      "name": "parkhidina - Chumbak",
+      "guitarProgress": "Done",
+      "lyricsProgress": "Done",
+      "jammedWithBand": "Yes",
+      "lastPracticed": "2026-10-30",
+      "goal": "Play full song with band",
+      "notes": "Orginal song pratice",
+      "links": []
+    },
+    {
+      "id": "song-3",
+      "name": "Bachau - Ablatross",
+      "guitarProgress": "Done",
+      "lyricsProgress": "In Progress",
+      "jammedWithBand": "Yes",
+      "lastPracticed": "2026-10-30",
+      "goal": "Learn intro arpeggio",
+      "notes": "barasinge session wala",
+      "links": []
+    },
+    {
+      "id": "song-4",
+      "name": "Ma ra malai",
+      "guitarProgress": "In Progress",
+      "lyricsProgress": "Left to Learn",
+      "jammedWithBand": "Yes",
+      "lastPracticed": "2026-10-30",
+      "goal": "",
+      "notes": "",
+      "links": []
+    },
+    {
+      "id": "song-5",
+      "name": "Ranga",
+      "guitarProgress": "Done",
+      "lyricsProgress": "Left to Learn",
+      "jammedWithBand": "Yes",
+      "lastPracticed": "2026-10-30",
+      "goal": "",
+      "notes": "",
+      "links": []
+    },
+    {
+      "id": "song-6",
+      "name": "Timi bhane",
+      "guitarProgress": "Done",
+      "lyricsProgress": "Left to Learn",
+      "jammedWithBand": "Yes",
+      "lastPracticed": "2026-10-30",
+      "goal": "",
+      "notes": "",
+      "links": []
+    },
+    {
+      "id": "song-7",
+      "name": "haraye ko graha",
+      "guitarProgress": "In Progress",
+      "lyricsProgress": "",
+      "jammedWithBand": "No",
+      "lastPracticed": null,
+      "goal": "",
+      "notes": "",
+      "links": []
+    }
+  ],
+  "sessions": [
+    {
+      "id": "4979fb62-d3a1-414e-83b1-d9758e881a76",
+      "songId": "song-3",
+      "songName": "Bachau - Ablatross",
+      "date": "2026-10-30",
+      "minutes": 20,
+      "focus": "Guitar technique",
+      "note": ""
+    },
+    {
+      "id": "7f06a924-a075-446c-9f99-e5b6298784f4",
+      "songId": "song-4",
+      "songName": "Ma ra malai",
+      "date": "2026-10-30",
+      "minutes": 20,
+      "focus": "Guitar technique",
+      "note": ""
+    },
+    {
+      "id": "8363341c-e5e2-4484-9f8c-3ba211a02400",
+      "songId": "song-5",
+      "songName": "Ranga",
+      "date": "2026-10-30",
+      "minutes": 20,
+      "focus": "Guitar technique",
+      "note": ""
+    },
+    {
+      "id": "2913469e-c29b-4df2-b2e7-a8efeb7e7e51",
+      "songId": "song-6",
+      "songName": "Timi bhane",
+      "date": "2026-10-30",
+      "minutes": 20,
+      "focus": "Guitar technique",
+      "note": ""
+    }
+  ]
+}
