@@ -12,6 +12,19 @@ No manual build settings are needed; they are in `vercel.json`. The HTTPS URL fr
 
 The current production site is [mak-taupe.vercel.app](https://mak-taupe.vercel.app).
 
+## Team development checks
+
+Run these checks before opening a pull request:
+
+```sh
+npm run format
+npm run format:check
+npm test
+npm run build
+```
+
+Chord analysis is shared by the browser fallback, the local Express API, and the Vercel API so those paths stay consistent.
+
 ## Practice data
 
 Song records and practice sessions use a JSON model. The seven initial song records from `Song_Practice_Tracker.xlsx` are in `server/practice-data.json` for local development and in the app seed data for offline use. The local Express API saves updates back to that JSON file. On Vercel, practice entries, song links, and session logs are stored in the current browser on the current device; there is no shared database yet, so data does not sync across browsers or devices.

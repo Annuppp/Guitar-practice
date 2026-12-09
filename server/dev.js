@@ -1,7 +1,7 @@
 import net from 'node:net';
-import {spawn} from 'node:child_process';
+import { spawn } from 'node:child_process';
 import path from 'node:path';
-import {fileURLToPath} from 'node:url';
+import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -24,14 +24,18 @@ const vitePath = path.join(root, 'node_modules', 'vite', 'bin', 'vite.js');
 const children = [
   spawn(process.execPath, ['server/index.js'], {
     cwd: root,
-    env: {...process.env, PORT: String(apiPort)},
+    env: { ...process.env, PORT: String(apiPort) },
     stdio: 'inherit',
   }),
-  spawn(process.execPath, [vitePath, '--host', '0.0.0.0', '--port', String(webPort), '--strictPort'], {
-    cwd: root,
-    env: {...process.env, VITE_API_PORT: String(apiPort)},
-    stdio: 'inherit',
-  }),
+  spawn(
+    process.execPath,
+    [vitePath, '--host', '0.0.0.0', '--port', String(webPort), '--strictPort'],
+    {
+      cwd: root,
+      env: { ...process.env, VITE_API_PORT: String(apiPort) },
+      stdio: 'inherit',
+    },
+  ),
 ];
 
 console.log(`Tonewood is starting at http://localhost:${webPort}/`);
