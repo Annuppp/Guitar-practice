@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const client = path.join(root, 'client');
 
 async function availablePort(start, host) {
   for (let port = start; port < start + 100; port += 1) {
@@ -31,7 +32,7 @@ const children = [
     process.execPath,
     [vitePath, '--host', '0.0.0.0', '--port', String(webPort), '--strictPort'],
     {
-      cwd: root,
+      cwd: client,
       env: { ...process.env, VITE_API_PORT: String(apiPort) },
       stdio: 'inherit',
     },

@@ -3,23 +3,20 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "workspaces": [
+    "client",
+    "server",
+    "shared"
+  ],
   "scripts": {
     "dev": "node server/dev.js",
-    "server": "node server/index.js",
-    "client": "vite --host 0.0.0.0 --port 5180 --strictPort",
-    "build": "vite build",
-    "start": "node server/index.js",
-    "test": "node --test src/chordAnalysis.test.js",
-    "format": "prettier --write \"src/**/*.{js,jsx,css}\" \"api/**/*.js\" \"server/**/*.{js,json}\" \"*.js\" \"*.json\" \"*.html\" \"*.md\"",
-    "format:check": "prettier --check \"src/**/*.{js,jsx,css}\" \"api/**/*.js\" \"server/**/*.{js,json}\" \"*.js\" \"*.json\" \"*.html\" \"*.md\""
-  },
-  "dependencies": {
-    "@mediapipe/tasks-vision": "^1.2.2",
-    "cors": "^2.8.5",
-    "express": "^4.21.2",
-    "lucide-react": "^0.468.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "server": "npm run start --workspace=server",
+    "client": "npm run dev --workspace=client",
+    "build": "npm run build --workspace=client",
+    "start": "npm run start --workspace=server",
+    "test": "node --test shared/chordAnalysis.test.js",
+    "format": "prettier --write \"client/**/*.{js,jsx,css,html}\" \"api/**/*.js\" \"server/**/*.{js,json}\" \"shared/**/*.js\" \"*.json\" \"*.md\"",
+    "format:check": "prettier --check \"client/**/*.{js,jsx,css,html}\" \"api/**/*.js\" \"server/**/*.{js,json}\" \"shared/**/*.js\" \"*.json\" \"*.md\""
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",

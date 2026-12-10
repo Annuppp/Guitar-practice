@@ -1,6 +1,6 @@
 # Deploy Tonewood on Vercel
 
-The project is configured for a Vercel Vite deployment. Vercel builds `dist/` with `npm run build`, serves the React app over HTTPS, and runs chord analysis from `api/analyze.js`.
+The project is configured for a Vercel Vite deployment. Vercel builds `client/dist/` with `npm run build`, serves the React app over HTTPS, and runs chord analysis from `api/analyze.js`.
 
 ## First deployment
 

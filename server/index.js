@@ -3,7 +3,7 @@ import cors from 'cors';
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { analyzeChords } from '../src/chordAnalysis.js';
+import { analyzeChords } from '../shared/chordAnalysis.js';
 const app = express();
 app.use(cors());
 app.use(express.json());

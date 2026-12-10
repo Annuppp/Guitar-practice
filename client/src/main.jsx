@@ -19,7 +19,7 @@ import './style.css';
 import GestureSynth from './GestureSynth.jsx';
 import PracticeDashboard from './PracticeDashboard.jsx';
 import LearnPlanner from './LearnPlanner.jsx';
-import { analyzeChords } from './chordAnalysis.js';
+import { analyzeChords } from '@shared/chordAnalysis.js';
 
 const PC = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'];
 const NOTE_LABELS = [
