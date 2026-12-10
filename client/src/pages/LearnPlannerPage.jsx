@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from "react";
 import {
   CalendarDays,
   Check,
@@ -11,19 +11,20 @@ import {
   Plus,
   Trash2,
   X,
-} from 'lucide-react';
-import './learn.css';
+} from "lucide-react";
+import Breadcrumbs from "../components/navigation/Breadcrumbs.jsx";
+import "../styles/learn.css";
 
-const KEY = 'tonewood-learning-routines-v1',
-  CHECK_KEY = 'tonewood-learning-checks-v1';
-const WEEK = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-const AREAS = ['Guitar', 'Vocals', 'Music theory', 'Song practice'];
+const KEY = "tonewood-learning-routines-v1",
+  CHECK_KEY = "tonewood-learning-checks-v1";
+const WEEK = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const AREAS = ["Guitar", "Vocals", "Music theory", "Song practice"];
 const today = () => {
   const d = new Date();
   return keyOf(d);
 };
 const keyOf = (d) =>
-  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const addDays = (date, n) => {
   const d = new Date(date);
   d.setDate(d.getDate() + n);
@@ -37,15 +38,17 @@ const startMonday = (date) => {
 };
 const mondayIndex = (date) => (date.getDay() + 6) % 7;
 const dateLabel = (date) =>
-  new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric' }).format(date);
+  new Intl.DateTimeFormat("en", { month: "short", day: "numeric" }).format(
+    date,
+  );
 const occurrenceKey = (date, id) => `${keyOf(date)}:${id}`;
-const defaultDraft = (category = 'Guitar') => ({
-  title: category === 'Vocals' ? 'Vocal warm-up' : 'Guitar practice',
+const defaultDraft = (category = "Guitar") => ({
+  title: category === "Vocals" ? "Vocal warm-up" : "Guitar practice",
   category,
   days: [0, 2, 4],
-  time: '18:00',
+  time: "18:00",
   minutes: 25,
-  note: '',
+  note: "",
   links: [],
 });
 
@@ -54,18 +57,18 @@ export default function LearnPlanner() {
     [checks, setChecks] = useState({}),
     [loaded, setLoaded] = useState(false),
     [offset, setOffset] = useState(0),
-    [view, setView] = useState('week'),
+    [view, setView] = useState("week"),
     [modal, setModal] = useState(false),
     [draft, setDraft] = useState(defaultDraft()),
     [editing, setEditing] = useState(null),
-    [pendingDelete, setPendingDelete] = useState(''),
-    [linkError, setLinkError] = useState('');
+    [pendingDelete, setPendingDelete] = useState(""),
+    [linkError, setLinkError] = useState("");
   useEffect(() => {
     try {
-      const r = JSON.parse(localStorage.getItem(KEY) || '[]'),
-        c = JSON.parse(localStorage.getItem(CHECK_KEY) || '{}');
+      const r = JSON.parse(localStorage.getItem(KEY) || "[]"),
+        c = JSON.parse(localStorage.getItem(CHECK_KEY) || "{}");
       setRoutines(Array.isArray(r) ? r : []);
-      setChecks(c && typeof c === 'object' ? c : {});
+      setChecks(c && typeof c === "object" ? c : {});
     } catch {}
     setLoaded(true);
   }, []);
@@ -74,8 +77,14 @@ export default function LearnPlanner() {
     localStorage.setItem(KEY, JSON.stringify(routines));
     localStorage.setItem(CHECK_KEY, JSON.stringify(checks));
   }, [routines, checks, loaded]);
-  const anchor = useMemo(() => addDays(startMonday(new Date()), offset * 7), [offset]);
-  const days = useMemo(() => Array.from({ length: 7 }, (_, i) => addDays(anchor, i)), [anchor]);
+  const anchor = useMemo(
+    () => addDays(startMonday(new Date()), offset * 7),
+    [offset],
+  );
+  const days = useMemo(
+    () => Array.from({ length: 7 }, (_, i) => addDays(anchor, i)),
+    [anchor],
+  );
   const monthDays = useMemo(() => {
     const first = new Date(anchor.getFullYear(), anchor.getMonth(), 1, 12),
       start = startMonday(first);
@@ -84,25 +93,35 @@ export default function LearnPlanner() {
   const weekEvents = days.flatMap((date) =>
     routines
       .filter((r) => r.days?.includes(mondayIndex(date)))
-      .map((r) => ({ routine: r, date, done: !!checks[occurrenceKey(date, r.id)] })),
+      .map((r) => ({
+        routine: r,
+        date,
+        done: !!checks[occurrenceKey(date, r.id)],
+      })),
   );
   const completeCount = weekEvents.filter((e) => e.done).length,
-    plannedMinutes = weekEvents.reduce((n, e) => n + Number(e.routine.minutes || 0), 0),
+    plannedMinutes = weekEvents.reduce(
+      (n, e) => n + Number(e.routine.minutes || 0),
+      0,
+    ),
     doneMinutes = weekEvents
       .filter((e) => e.done)
       .reduce((n, e) => n + Number(e.routine.minutes || 0), 0);
   const periodLabel =
-    view === 'week'
+    view === "week"
       ? `${dateLabel(days[0])} – ${dateLabel(days[6])}, ${days[6].getFullYear()}`
-      : new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric' }).format(anchor);
+      : new Intl.DateTimeFormat("en", {
+          month: "long",
+          year: "numeric",
+        }).format(anchor);
   function toggle(date, routine) {
     const key = occurrenceKey(date, routine.id);
     setChecks((current) => ({ ...current, [key]: !current[key] }));
   }
-  function newRoutine(category = 'Guitar') {
+  function newRoutine(category = "Guitar") {
     setEditing(null);
     setDraft(defaultDraft(category));
-    setLinkError('');
+    setLinkError("");
     setModal(true);
   }
   function editRoutine(routine) {
@@ -112,7 +131,7 @@ export default function LearnPlanner() {
       days: [...(routine.days || [])],
       links: (routine.links || []).map((link) => ({ ...link })),
     });
-    setLinkError('');
+    setLinkError("");
     setModal(true);
   }
   function saveRoutine(event) {
@@ -123,13 +142,13 @@ export default function LearnPlanner() {
     if (
       links.some((l) => {
         try {
-          return !['http:', 'https:'].includes(new URL(l.url).protocol);
+          return !["http:", "https:"].includes(new URL(l.url).protocol);
         } catch {
           return true;
         }
       })
     ) {
-      setLinkError('Use a full http or https link for each resource.');
+      setLinkError("Use a full http or https link for each resource.");
       return;
     }
     const value = {
@@ -140,25 +159,31 @@ export default function LearnPlanner() {
       links,
     };
     setRoutines((current) =>
-      editing ? current.map((item) => (item.id === editing ? value : item)) : [...current, value],
+      editing
+        ? current.map((item) => (item.id === editing ? value : item))
+        : [...current, value],
     );
     setModal(false);
   }
   function deleteRoutine() {
-    setRoutines((current) => current.filter((item) => item.id !== pendingDelete));
-    setPendingDelete('');
+    setRoutines((current) =>
+      current.filter((item) => item.id !== pendingDelete),
+    );
+    setPendingDelete("");
     setModal(false);
   }
   function eventCard(routine, date, compact = false) {
     const done = !!checks[occurrenceKey(date, routine.id)];
     return (
       <article
-        className={`routine-card area-${routine.category.toLowerCase().replaceAll(' ', '-')} ${done ? 'is-done' : ''}`}
+        className={`routine-card area-${routine.category.toLowerCase().replaceAll(" ", "-")} ${done ? "is-done" : ""}`}
         key={`${keyOf(date)}-${routine.id}`}
       >
         <button
           className="routine-check"
-          aria-label={done ? 'Mark routine incomplete' : 'Mark routine complete'}
+          aria-label={
+            done ? "Mark routine incomplete" : "Mark routine complete"
+          }
           onClick={() => toggle(date, routine)}
         >
           {done ? <Check size={13} /> : null}
@@ -169,7 +194,7 @@ export default function LearnPlanner() {
           {!compact && (
             <span className="routine-time">
               <Clock3 size={11} />
-              {routine.time || 'Any time'} · {routine.minutes} min
+              {routine.time || "Any time"} · {routine.minutes} min
             </span>
           )}
           {!compact && routine.note && <small>{routine.note}</small>}
@@ -187,7 +212,9 @@ export default function LearnPlanner() {
                   <ExternalLink size={10} />
                 </a>
               ))}
-              {routine.links.length > 2 && <span>+{routine.links.length - 2}</span>}
+              {routine.links.length > 2 && (
+                <span>+{routine.links.length - 2}</span>
+              )}
             </div>
           )}
         </div>
@@ -203,13 +230,7 @@ export default function LearnPlanner() {
   }
   return (
     <main className="learn-page">
-      <div className="crumb">
-        <span>TOOLS</span>
-        <span>›</span>
-        <span>MUSIC</span>
-        <span>›</span>
-        <b>LEARNING PLAN</b>
-      </div>
+      <Breadcrumbs current="LEARNING PLAN" />
       <section className="learn-heading">
         <div>
           <div className="eyebrow">
@@ -219,8 +240,8 @@ export default function LearnPlanner() {
             Build your <em>music routine.</em>
           </h1>
           <p>
-            Plan guitar, vocals, and theory sessions. Add your own lesson links and mark each
-            practice done.
+            Plan guitar, vocals, and theory sessions. Add your own lesson links
+            and mark each practice done.
           </p>
         </div>
         <button className="practice-primary" onClick={() => newRoutine()}>
@@ -253,11 +274,13 @@ export default function LearnPlanner() {
           <span>MAKE IT A HABIT</span>
           <b>
             {routines.length
-              ? `${routines.length} routine${routines.length === 1 ? '' : 's'}`
-              : 'Start small'}
+              ? `${routines.length} routine${routines.length === 1 ? "" : "s"}`
+              : "Start small"}
           </b>
           <small>
-            {routines.length ? 'Your weekly rhythm' : 'Try a short guitar or vocal block'}
+            {routines.length
+              ? "Your weekly rhythm"
+              : "Try a short guitar or vocal block"}
           </small>
         </article>
       </section>
@@ -269,15 +292,25 @@ export default function LearnPlanner() {
             </span>
             <div>
               <h2>{periodLabel}</h2>
-              <p>{view === 'week' ? 'Your weekly learning schedule' : 'A month at a glance'}</p>
+              <p>
+                {view === "week"
+                  ? "Your weekly learning schedule"
+                  : "A month at a glance"}
+              </p>
             </div>
           </div>
           <div className="calendar-actions">
             <div className="view-toggle">
-              <button className={view === 'week' ? 'active' : ''} onClick={() => setView('week')}>
+              <button
+                className={view === "week" ? "active" : ""}
+                onClick={() => setView("week")}
+              >
                 Week
               </button>
-              <button className={view === 'month' ? 'active' : ''} onClick={() => setView('month')}>
+              <button
+                className={view === "month" ? "active" : ""}
+                onClick={() => setView("month")}
+              >
                 Month
               </button>
             </div>
@@ -300,13 +333,16 @@ export default function LearnPlanner() {
             </button>
           </div>
         </div>
-        {view === 'week' ? (
+        {view === "week" ? (
           <div className="week-grid">
             {days.map((date, i) => {
               const scheduled = routines.filter((r) => r.days?.includes(i));
               const isToday = keyOf(date) === today();
               return (
-                <section className={`week-day ${isToday ? 'is-today' : ''}`} key={keyOf(date)}>
+                <section
+                  className={`week-day ${isToday ? "is-today" : ""}`}
+                  key={keyOf(date)}
+                >
                   <header>
                     <span>{WEEK[i]}</span>
                     <b>{date.getDate()}</b>
@@ -318,7 +354,10 @@ export default function LearnPlanner() {
                       <button
                         className="day-add"
                         onClick={() => {
-                          setDraft({ ...defaultDraft(i === 6 ? 'Vocals' : 'Guitar'), days: [i] });
+                          setDraft({
+                            ...defaultDraft(i === 6 ? "Vocals" : "Guitar"),
+                            days: [i],
+                          });
                           setEditing(null);
                           setModal(true);
                         }}
@@ -341,10 +380,12 @@ export default function LearnPlanner() {
             <div className="month-days">
               {monthDays.map((date) => {
                 const inMonth = date.getMonth() === anchor.getMonth(),
-                  scheduled = routines.filter((r) => r.days?.includes(mondayIndex(date)));
+                  scheduled = routines.filter((r) =>
+                    r.days?.includes(mondayIndex(date)),
+                  );
                 return (
                   <section
-                    className={`month-day ${inMonth ? '' : 'outside'} ${keyOf(date) === today() ? 'is-today' : ''}`}
+                    className={`month-day ${inMonth ? "" : "outside"} ${keyOf(date) === today() ? "is-today" : ""}`}
                     key={keyOf(date)}
                   >
                     <header>
@@ -352,7 +393,10 @@ export default function LearnPlanner() {
                       <button
                         aria-label={`Add routine on ${dateLabel(date)}`}
                         onClick={() => {
-                          setDraft({ ...defaultDraft(), days: [mondayIndex(date)] });
+                          setDraft({
+                            ...defaultDraft(),
+                            days: [mondayIndex(date)],
+                          });
                           setEditing(null);
                           setModal(true);
                         }}
@@ -362,7 +406,9 @@ export default function LearnPlanner() {
                     </header>
                     {scheduled.slice(0, 3).map((r) => eventCard(r, date, true))}
                     {scheduled.length > 3 && (
-                      <small className="more-routines">+{scheduled.length - 3} more</small>
+                      <small className="more-routines">
+                        +{scheduled.length - 3} more
+                      </small>
                     )}
                   </section>
                 );
@@ -378,8 +424,8 @@ export default function LearnPlanner() {
             <div>
               <b>Your calendar is ready for a routine.</b>
               <span>
-                Choose a few regular days for guitar or vocals. Add links to lessons, songs, or
-                exercises.
+                Choose a few regular days for guitar or vocals. Add links to
+                lessons, songs, or exercises.
               </span>
             </div>
             <button className="practice-primary" onClick={() => newRoutine()}>
@@ -395,10 +441,10 @@ export default function LearnPlanner() {
             <p>Reusable sessions appear on the days you choose.</p>
           </div>
           <div className="routine-shortcuts">
-            <button onClick={() => newRoutine('Guitar')}>
+            <button onClick={() => newRoutine("Guitar")}>
               <Music2 size={14} /> Guitar
             </button>
-            <button onClick={() => newRoutine('Vocals')}>
+            <button onClick={() => newRoutine("Vocals")}>
               <Music2 size={14} /> Vocals
             </button>
           </div>
@@ -408,15 +454,19 @@ export default function LearnPlanner() {
             {routines.map((r) => (
               <article key={r.id}>
                 <span
-                  className={`routine-dot area-${r.category.toLowerCase().replaceAll(' ', '-')}`}
+                  className={`routine-dot area-${r.category.toLowerCase().replaceAll(" ", "-")}`}
                 />
                 <div className="routine-summary">
                   <b>{r.title}</b>
                   <span>
-                    {r.category} · {(r.days || []).map((d) => WEEK[d]).join(', ')} · {r.minutes} min
+                    {r.category} ·{" "}
+                    {(r.days || []).map((d) => WEEK[d]).join(", ")} ·{" "}
+                    {r.minutes} min
                   </span>
                 </div>
-                <span className="routine-resource-count">{r.links?.length || 0} links</span>
+                <span className="routine-resource-count">
+                  {r.links?.length || 0} links
+                </span>
                 <button
                   className="routine-edit"
                   onClick={() => editRoutine(r)}
@@ -439,13 +489,14 @@ export default function LearnPlanner() {
           </div>
         ) : (
           <div className="routine-list-empty">
-            Your routines will appear here. Create one for guitar practice, vocal warm-ups, or music
-            theory.
+            Your routines will appear here. Create one for guitar practice,
+            vocal warm-ups, or music theory.
           </div>
         )}
       </section>
       <div className="learn-save-note">
-        <Check size={13} /> Your routine and check-ins save in this browser on this device.
+        <Check size={13} /> Your routine and check-ins save in this browser on
+        this device.
       </div>
       {modal && (
         <div
@@ -463,9 +514,15 @@ export default function LearnPlanner() {
             <div className="modal-head">
               <div>
                 <span className="modal-eyebrow">WEEKLY LEARNING PLAN</span>
-                <h2 id="learn-modal-title">{editing ? 'Edit routine' : 'Create a routine'}</h2>
+                <h2 id="learn-modal-title">
+                  {editing ? "Edit routine" : "Create a routine"}
+                </h2>
               </div>
-              <button className="modal-close" onClick={() => setModal(false)} aria-label="Close">
+              <button
+                className="modal-close"
+                onClick={() => setModal(false)}
+                aria-label="Close"
+              >
                 <X size={18} />
               </button>
             </div>
@@ -477,7 +534,9 @@ export default function LearnPlanner() {
                   maxLength="80"
                   placeholder="e.g. Vocal warm-up & scales"
                   value={draft.title}
-                  onChange={(e) => setDraft({ ...draft, title: e.target.value })}
+                  onChange={(e) =>
+                    setDraft({ ...draft, title: e.target.value })
+                  }
                 />
               </label>
               <div className="form-row">
@@ -485,7 +544,9 @@ export default function LearnPlanner() {
                   Focus area
                   <select
                     value={draft.category}
-                    onChange={(e) => setDraft({ ...draft, category: e.target.value })}
+                    onChange={(e) =>
+                      setDraft({ ...draft, category: e.target.value })
+                    }
                   >
                     {AREAS.map((area) => (
                       <option key={area}>{area}</option>
@@ -496,7 +557,9 @@ export default function LearnPlanner() {
                   Duration
                   <select
                     value={draft.minutes}
-                    onChange={(e) => setDraft({ ...draft, minutes: Number(e.target.value) })}
+                    onChange={(e) =>
+                      setDraft({ ...draft, minutes: Number(e.target.value) })
+                    }
                   >
                     {[10, 15, 20, 25, 30, 45, 60, 90].map((n) => (
                       <option key={n} value={n}>
@@ -509,7 +572,10 @@ export default function LearnPlanner() {
               <label>Practice days</label>
               <div className="weekday-picker">
                 {WEEK.map((day, i) => (
-                  <label className={draft.days.includes(i) ? 'picked' : ''} key={day}>
+                  <label
+                    className={draft.days.includes(i) ? "picked" : ""}
+                    key={day}
+                  >
                     <input
                       type="checkbox"
                       checked={draft.days.includes(i)}
@@ -533,7 +599,7 @@ export default function LearnPlanner() {
                 Time <span className="optional-label">OPTIONAL</span>
                 <input
                   type="time"
-                  value={draft.time || ''}
+                  value={draft.time || ""}
                   onChange={(e) => setDraft({ ...draft, time: e.target.value })}
                 />
               </label>
@@ -558,7 +624,10 @@ export default function LearnPlanner() {
                   onClick={() =>
                     setDraft({
                       ...draft,
-                      links: [...draft.links, { id: crypto.randomUUID(), label: '', url: '' }],
+                      links: [
+                        ...draft.links,
+                        { id: crypto.randomUUID(), label: "", url: "" },
+                      ],
                     })
                   }
                 >
@@ -608,7 +677,10 @@ export default function LearnPlanner() {
                     className="remove-link"
                     type="button"
                     onClick={() =>
-                      setDraft({ ...draft, links: draft.links.filter((_, n) => n !== i) })
+                      setDraft({
+                        ...draft,
+                        links: draft.links.filter((_, n) => n !== i),
+                      })
                     }
                   >
                     Remove link
@@ -629,11 +701,19 @@ export default function LearnPlanner() {
                     Delete routine
                   </button>
                 )}
-                <button type="button" className="practice-cancel" onClick={() => setModal(false)}>
+                <button
+                  type="button"
+                  className="practice-cancel"
+                  onClick={() => setModal(false)}
+                >
                   Cancel
                 </button>
-                <button className="practice-primary" type="submit" disabled={!draft.days.length}>
-                  {editing ? 'Save changes' : 'Save routine'}
+                <button
+                  className="practice-primary"
+                  type="submit"
+                  disabled={!draft.days.length}
+                >
+                  {editing ? "Save changes" : "Save routine"}
                 </button>
               </div>
             </form>
@@ -642,11 +722,21 @@ export default function LearnPlanner() {
       )}
       {pendingDelete && (
         <div className="practice-modal-backdrop">
-          <section className="practice-modal confirm-routine-modal" role="dialog" aria-modal="true">
+          <section
+            className="practice-modal confirm-routine-modal"
+            role="dialog"
+            aria-modal="true"
+          >
             <h2>Delete this routine?</h2>
-            <p>It will be removed from your calendar. Your previous check-ins stay saved.</p>
+            <p>
+              It will be removed from your calendar. Your previous check-ins
+              stay saved.
+            </p>
             <div className="modal-actions">
-              <button className="practice-cancel" onClick={() => setPendingDelete('')}>
+              <button
+                className="practice-cancel"
+                onClick={() => setPendingDelete("")}
+              >
                 Keep routine
               </button>
               <button className="confirm-delete" onClick={deleteRoutine}>

@@ -1,13 +1,10 @@
 /* Song practice dashboard */
 .practice-page {
-  max-width: 1160px;
-  margin: auto;
+  @apply mx-auto max-w-[1160px];
   padding: 29px 0 36px;
 }
 .practice-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
+  @apply flex items-end justify-between;
   margin: 28px 0 25px;
 }
 .practice-heading h1 {
@@ -19,105 +16,61 @@
   margin: 0;
 }
 .practice-heading-actions {
-  display: flex;
-  align-items: center;
-  gap: 13px;
+  @apply flex items-center gap-[13px];
 }
 .saved-status {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: #9c9186;
-  font-size: 10px;
+  @apply flex items-center gap-1.5 text-[10px] text-[#9c9186];
   white-space: nowrap;
 }
 .saved-status i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #c2a989;
+  @apply h-1.5 w-1.5 rounded-full bg-[#c2a989];
 }
 .saved-status i.saved-dot {
-  background: #78a16c;
+  @apply bg-[#78a16c];
 }
 .practice-primary,
 .practice-outline,
 .practice-cancel {
-  height: 37px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  border-radius: 7px;
+  @apply flex h-[37px] items-center justify-center gap-[7px] rounded-[7px] cursor-pointer;
   font:
-    600 11px 'DM Sans',
+    600 11px "DM Sans",
     sans-serif;
-  cursor: pointer;
 }
 .practice-primary {
-  border: 0;
-  background: #6e4d37;
-  color: #fff;
-  padding: 0 14px;
+  @apply border-0 bg-[#6e4d37] px-[14px] text-white;
 }
 .practice-primary:hover {
-  background: #573b29;
+  @apply bg-[#573b29];
 }
 .practice-primary:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+  @apply cursor-not-allowed opacity-50;
 }
 .practice-outline {
-  border: 1px solid #e9e2da;
-  background: #fff;
-  color: #75563e;
-  padding: 0 12px;
+  @apply border border-[#e9e2da] bg-white px-3 text-[#75563e];
 }
 .practice-outline:hover {
-  background: #f8f4ef;
+  @apply bg-[#f8f4ef];
 }
 .practice-kpis {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  @apply grid grid-cols-4 gap-3;
 }
 .practice-kpis article {
-  background: #fff;
-  border: 1px solid #ece8e2;
-  border-radius: 10px;
-  padding: 16px;
-  display: flex;
-  align-items: flex-start;
-  gap: 11px;
-  min-width: 0;
+  @apply flex min-w-0 items-start gap-[11px] rounded-[10px] border border-[#ece8e2] bg-white p-4;
 }
 .kpi-icon {
-  width: 34px;
-  height: 34px;
-  flex: none;
-  border-radius: 9px;
-  background: #f4ece4;
-  color: #806046;
-  display: grid;
-  place-items: center;
+  @apply grid h-[34px] w-[34px] flex-none place-items-center rounded-[9px] bg-[#f4ece4] text-[#806046];
 }
 .kpi-icon.ready-icon {
-  color: #6c8e62;
-  background: #eef4eb;
+  @apply bg-[#eef4eb] text-[#6c8e62];
 }
 .kpi-icon.time-icon {
-  color: #7b6e9a;
-  background: #f2eff6;
+  @apply bg-[#f2eff6] text-[#7b6e9a];
 }
 .kpi-icon.streak-icon {
-  color: #b87952;
-  background: #fbf0e8;
+  @apply bg-[#fbf0e8] text-[#b87952];
 }
 .practice-kpis article > div {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
+  @apply flex min-w-0 flex-col gap-1;
 }
 .practice-kpis article > div > span {
   font-size: 8px;
@@ -133,7 +86,7 @@
   color: #49372a;
 }
 .practice-kpis article b i {
-  font: 500 12px 'DM Sans';
+  font: 500 12px "DM Sans";
   color: #a3978b;
   font-style: normal;
 }
@@ -353,7 +306,7 @@
   background: transparent;
   min-width: 0;
   width: 100%;
-  font: 10px 'DM Sans';
+  font: 10px "DM Sans";
   color: #544235;
 }
 .practice-search input::placeholder {
@@ -433,7 +386,7 @@
   background: #fff;
   color: #85786d;
   padding: 0 6px;
-  font: 9px 'DM Sans';
+  font: 9px "DM Sans";
   cursor: pointer;
 }
 .progress-select.progress-done {
@@ -479,7 +432,7 @@
   padding: 5px 4px;
   background: transparent;
   color: #76675a;
-  font: 9px 'DM Sans';
+  font: 9px "DM Sans";
 }
 .goal-input:hover,
 .goal-input:focus {
@@ -501,7 +454,7 @@
   border: 0;
   background: transparent;
   color: #896749;
-  font: 600 9px 'DM Sans';
+  font: 600 9px "DM Sans";
   cursor: pointer;
   padding: 6px;
 }
@@ -636,7 +589,7 @@
   background: #fff;
   color: #4e3d30;
   padding: 9px 10px;
-  font: 11px 'DM Sans';
+  font: 11px "DM Sans";
   outline: 0;
 }
 .practice-modal input:focus,
@@ -807,7 +760,7 @@
   border: 0;
   background: transparent;
   color: #a07b5d;
-  font: 600 9px 'DM Sans';
+  font: 600 9px "DM Sans";
   cursor: pointer;
   white-space: nowrap;
 }
@@ -837,7 +790,7 @@
   border: 0;
   background: transparent;
   color: #a26556;
-  font: 500 9px 'DM Sans';
+  font: 500 9px "DM Sans";
   cursor: pointer;
 }
 .add-link-row {
@@ -851,7 +804,7 @@
   border-radius: 6px;
   background: #fff;
   color: #806046;
-  font: 600 10px 'DM Sans';
+  font: 600 10px "DM Sans";
   cursor: pointer;
 }
 .add-link-row:hover {
@@ -930,7 +883,7 @@
   border: 0;
   background: transparent;
   padding: 5px 4px;
-  font: 600 9px 'DM Sans';
+  font: 600 9px "DM Sans";
   cursor: pointer;
 }
 .edit-song {
@@ -963,7 +916,7 @@
   background: #a95348;
   color: white;
   padding: 0 13px;
-  font: 600 11px 'DM Sans';
+  font: 600 11px "DM Sans";
   cursor: pointer;
 }
 .confirm-delete:hover {

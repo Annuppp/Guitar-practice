@@ -1,25 +1,16 @@
 .learn-page {
-  max-width: 1320px;
-  margin: auto;
+  @apply mx-auto max-w-[1320px] text-[#49372a];
   padding: 24px 36px 52px;
-  color: #49372a;
 }
 .learn-page .crumb {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: #9a8d80;
-  font-size: 10px;
+  @apply flex items-center gap-[10px] text-[10px] text-[#9a8d80];
   letter-spacing: 1px;
 }
 .learn-page .crumb b {
-  color: #62442f;
+  @apply text-[#62442f];
 }
 .learn-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  gap: 20px;
+  @apply flex items-end justify-between gap-5;
   margin: 27px 0 24px;
 }
 .learn-heading h1 {
@@ -32,8 +23,7 @@
 }
 .learn-heading h1 em {
   font-style: normal;
-  color: #9a6d4c;
-  font-weight: 500;
+  @apply font-medium text-[#9a6d4c];
 }
 .learn-heading p {
   font-size: 14px;
@@ -42,41 +32,22 @@
 }
 .learn-heading > .practice-primary,
 .learning-empty .practice-primary {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  height: 42px;
-  padding: 0 16px;
-  border: 0;
-  border-radius: 8px;
-  background: #725039;
-  color: #fff;
-  font: 600 12px 'DM Sans';
-  cursor: pointer;
+  @apply flex h-[42px] items-center justify-center gap-[7px] rounded-lg border-0 bg-[#725039] px-4 text-white;
+  font: 600 12px "DM Sans";
+  @apply cursor-pointer;
   white-space: nowrap;
 }
 .learn-heading > .practice-primary:hover,
 .learning-empty .practice-primary:hover {
-  background: #593d29;
+  @apply bg-[#593d29];
 }
 .learn-stats {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-  margin-bottom: 15px;
+  @apply mb-[15px] grid grid-cols-4 gap-3;
 }
 .learn-stats article {
-  min-height: 100px;
-  background: #fff;
-  border: 1px solid #ece7e0;
+  @apply flex min-h-[100px] flex-col gap-1 rounded-[10px] border border-[#ece7e0] bg-white px-4 py-[14px];
   border-top: 3px solid #a87b59;
-  border-radius: 10px;
-  padding: 14px 16px;
   box-shadow: 0 5px 16px #49341b08;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
 }
 .learn-stats article:nth-child(2) {
   border-top-color: #d39b5c;
@@ -100,7 +71,7 @@
   color: #48382b;
 }
 .learn-stats article > b i {
-  font: 500 11px 'DM Sans';
+  font: 500 11px "DM Sans";
   color: #9d9084;
   font-style: normal;
 }
@@ -110,33 +81,17 @@
 }
 .learning-calendar,
 .routine-library {
-  background: #fff;
-  border: 1px solid #ece7e0;
-  border-radius: 11px;
+  @apply rounded-[11px] border border-[#ece7e0] bg-white;
   box-shadow: 0 5px 18px #49341b08;
 }
 .calendar-toolbar {
-  min-height: 70px;
-  padding: 13px 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  border-bottom: 1px solid #f0ece7;
+  @apply flex min-h-[70px] items-center justify-between gap-3 border-b border-[#f0ece7] px-4 py-[13px];
 }
 .calendar-title {
-  display: flex;
-  align-items: center;
-  gap: 11px;
+  @apply flex items-center gap-[11px];
 }
 .calendar-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 9px;
-  background: #f5eee7;
-  color: #856044;
-  display: grid;
-  place-items: center;
+  @apply grid h-9 w-9 place-items-center rounded-[9px] bg-[#f5eee7] text-[#856044];
 }
 .calendar-title h2,
 .routine-library-head h2 {
@@ -173,7 +128,7 @@
   background: transparent;
   padding: 0 9px;
   color: #887665;
-  font: 500 10px 'DM Sans';
+  font: 500 10px "DM Sans";
   cursor: pointer;
 }
 .view-toggle button.active {
@@ -227,7 +182,7 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  font: 600 12px 'DM Sans';
+  font: 600 12px "DM Sans";
   color: #65503d;
 }
 .week-day.is-today > header span {
@@ -299,7 +254,7 @@
   display: none;
 }
 .routine-main > b {
-  font: 600 9px/1.3 'DM Sans';
+  font: 600 9px/1.3 "DM Sans";
   color: #594431;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -366,7 +321,7 @@
   border-radius: 5px;
   background: #fff;
   color: #a18e7d;
-  font: 9px 'DM Sans';
+  font: 9px "DM Sans";
   cursor: pointer;
 }
 .day-add:hover {
@@ -511,7 +466,7 @@
   border-radius: 6px;
   background: #fff;
   color: #806044;
-  font: 500 9px 'DM Sans';
+  font: 500 9px "DM Sans";
   cursor: pointer;
 }
 .routine-list {
@@ -647,7 +602,7 @@
   background: #f5efe9;
   color: #805a3c;
   padding: 7px 8px;
-  font: 500 9px 'DM Sans';
+  font: 500 9px "DM Sans";
   cursor: pointer;
 }
 .learn-modal {
@@ -669,7 +624,7 @@
   background: transparent;
   color: #a45b50;
   padding: 4px 0;
-  font: 9px 'DM Sans';
+  font: 9px "DM Sans";
   cursor: pointer;
 }
 .routine-delete-text {
@@ -677,7 +632,7 @@
   border: 0;
   background: transparent;
   color: #a45b50;
-  font: 500 10px 'DM Sans';
+  font: 500 10px "DM Sans";
   cursor: pointer;
 }
 .confirm-routine-modal {
