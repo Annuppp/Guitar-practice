@@ -13,6 +13,8 @@ import {
   X,
 } from "lucide-react";
 import Breadcrumbs from "../components/navigation/Breadcrumbs.jsx";
+import Card from "../components/ui/Card.jsx";
+import PageIntro from "../components/ui/PageIntro.jsx";
 import "../styles/learn.css";
 
 const KEY = "tonewood-learning-routines-v1",
@@ -242,23 +244,27 @@ export default function LearnPlanner() {
   return (
     <main className="mx-auto max-w-[1320px] px-9 pb-[52px] pt-6 text-[#49372a] max-[900px]:px-[22px] max-[600px]:px-[14px] max-[600px]:pb-[34px] max-[600px]:pt-4">
       <Breadcrumbs current="LEARNING PLAN" />
-      <section className="my-[27px] mb-6 flex items-end justify-between gap-5 max-[600px]:my-[22px] max-[600px]:mb-4 max-[600px]:flex-col max-[600px]:items-start">
-        <div>
-          <div className="flex items-center gap-[9px] text-[10px] font-bold tracking-[1.6px] text-[#93765e]">
-            <span className="h-px w-5 bg-[#a4866c]" />A LITTLE PRACTICE, OFTEN
-          </div>
-          <h1 className="my-[12px] mb-[7px] font-display text-[clamp(29px,4vw,42px)] font-bold leading-[1.12] tracking-[-1.8px] text-[#30251f] max-[600px]:text-[31px]">
-            Build your <em className="font-medium not-italic text-[#9a6d4c]">music routine.</em>
-          </h1>
-          <p className="m-0 text-sm text-[#958678] max-[600px]:text-xs max-[600px]:leading-[1.5]">
-            Plan guitar, vocals, and theory sessions. Add your own lesson links
-            and mark each practice done.
-          </p>
-        </div>
+      <PageIntro
+        className="my-[27px] mb-6 flex items-end justify-between gap-5 max-[600px]:my-[22px] max-[600px]:mb-4 max-[600px]:flex-col max-[600px]:items-start"
+        eyebrow="A LITTLE PRACTICE, OFTEN"
+        eyebrowClassName="flex items-center gap-[9px] text-[10px] font-bold tracking-[1.6px] text-[#93765e]"
+        eyebrowLineClassName="h-px w-5 bg-[#a4866c]"
+        title={
+          <>
+            Build your{" "}
+            <em className="font-medium not-italic text-[#9a6d4c]">
+              music routine.
+            </em>
+          </>
+        }
+        titleClassName="my-[12px] mb-[7px] font-display text-[clamp(29px,4vw,42px)] font-bold leading-[1.12] tracking-[-1.8px] text-[#30251f] max-[600px]:text-[31px]"
+        description="Plan guitar, vocals, and theory sessions. Add your own lesson links and mark each practice done."
+        descriptionClassName="m-0 text-sm text-[#958678] max-[600px]:text-xs max-[600px]:leading-[1.5]"
+      >
         <button className="flex h-[42px] cursor-pointer items-center justify-center gap-[7px] whitespace-nowrap rounded-lg border-0 bg-[#725039] px-4 text-xs font-semibold text-white hover:bg-[#593d29] max-[600px]:w-full" onClick={() => newRoutine()}>
           <Plus size={16} /> Add routine
         </button>
-      </section>
+      </PageIntro>
       <section className="mb-[15px] grid grid-cols-4 gap-3 max-[900px]:grid-cols-2 max-[600px]:gap-2">
         <article className="flex min-h-[100px] flex-col gap-1 rounded-[10px] border border-[#ece7e0] border-t-[3px] border-t-[#a87b59] bg-white px-4 py-[14px] shadow-[0_5px_16px_#49341b08] max-[600px]:min-h-[88px] max-[600px]:p-[11px]">
           <span className="text-[8px] font-bold tracking-[1px] text-[#97897c]">SESSIONS PLANNED</span>
@@ -446,7 +452,7 @@ export default function LearnPlanner() {
           </div>
         )}
       </section>
-      <section className="routine-library">
+      <Card className="routine-library">
         <div className="routine-library-head">
           <div>
             <h2>Your routines</h2>
@@ -505,7 +511,7 @@ export default function LearnPlanner() {
             vocal warm-ups, or music theory.
           </div>
         )}
-      </section>
+      </Card>
       <div className="learn-save-note">
         <Check size={13} /> Your routine and check-ins save in this browser on
         this device.
