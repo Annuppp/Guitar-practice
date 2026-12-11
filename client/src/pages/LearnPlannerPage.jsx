@@ -19,6 +19,18 @@ const KEY = "tonewood-learning-routines-v1",
   CHECK_KEY = "tonewood-learning-checks-v1";
 const WEEK = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const AREAS = ["Guitar", "Vocals", "Music theory", "Song practice"];
+const AREA_CARD = {
+  Guitar: "border-[#eee4d9] border-l-[#a77c5c] bg-[#f8f4ef]",
+  Vocals: "border-[#eee2ed] border-l-[#99769b] bg-[#f8f3f8]",
+  "Music theory": "border-[#e3e9f3] border-l-[#778ca9] bg-[#f2f5fa]",
+  "Song practice": "border-[#e2eadf] border-l-[#7d9b72] bg-[#f1f5f0]",
+};
+const AREA_DOT = {
+  Guitar: "bg-[#a77c5c]",
+  Vocals: "bg-[#99769b]",
+  "Music theory": "bg-[#778ca9]",
+  "Song practice": "bg-[#7d9b72]",
+};
 const today = () => {
   const d = new Date();
   return keyOf(d);
@@ -176,11 +188,11 @@ export default function LearnPlanner() {
     const done = !!checks[occurrenceKey(date, routine.id)];
     return (
       <article
-        className={`routine-card area-${routine.category.toLowerCase().replaceAll(" ", "-")} ${done ? "is-done" : ""}`}
+        className={`relative flex min-w-0 items-start gap-1.5 rounded-md border border-l-[3px] p-2 ${AREA_CARD[routine.category] || AREA_CARD.Guitar} ${compact ? "gap-1 p-[3px_4px]" : ""}`}
         key={`${keyOf(date)}-${routine.id}`}
       >
         <button
-          className="routine-check"
+          className={`grid h-[15px] w-[15px] flex-none place-items-center rounded border p-0 text-white ${done ? "border-[#729469] bg-[#729469]" : "border-[#d9cbbd] bg-white"}`}
           aria-label={
             done ? "Mark routine incomplete" : "Mark routine complete"
           }
@@ -188,18 +200,17 @@ export default function LearnPlanner() {
         >
           {done ? <Check size={13} /> : null}
         </button>
-        <div className="routine-main">
-          <span className="routine-area">{routine.category}</span>
-          <b title={routine.title}>{routine.title}</b>
+        <div className="flex min-w-0 flex-1 flex-col gap-1">
+          <b className={`overflow-hidden text-ellipsis text-[9px] font-semibold leading-[1.3] text-[#594431] ${done ? "text-[#9d9285] line-through" : ""} ${compact ? "text-[8px]" : ""}`} title={routine.title}>{routine.title}</b>
           {!compact && (
-            <span className="routine-time">
+            <span className="flex items-center gap-[3px] text-[8px] text-[#a0907f]">
               <Clock3 size={11} />
               {routine.time || "Any time"} · {routine.minutes} min
             </span>
           )}
-          {!compact && routine.note && <small>{routine.note}</small>}
+          {!compact && routine.note && <small className="text-[8px] leading-[1.35] text-[#978b7e]">{routine.note}</small>}
           {!compact && routine.links?.length > 0 && (
-            <div className="routine-links">
+            <div className="flex flex-wrap gap-1">
               {routine.links.slice(0, 2).map((link) => (
                 <a
                   key={link.id || link.url}
@@ -219,7 +230,7 @@ export default function LearnPlanner() {
           )}
         </div>
         <button
-          className="routine-edit"
+          className="grid h-[23px] w-[23px] flex-none place-items-center rounded-[5px] border border-[#eee6df] bg-white text-[#8c7158] hover:opacity-100"
           aria-label={`Edit ${routine.title}`}
           onClick={() => editRoutine(routine)}
         >
@@ -229,103 +240,103 @@ export default function LearnPlanner() {
     );
   }
   return (
-    <main className="learn-page">
+    <main className="mx-auto max-w-[1320px] px-9 pb-[52px] pt-6 text-[#49372a] max-[900px]:px-[22px] max-[600px]:px-[14px] max-[600px]:pb-[34px] max-[600px]:pt-4">
       <Breadcrumbs current="LEARNING PLAN" />
-      <section className="learn-heading">
+      <section className="my-[27px] mb-6 flex items-end justify-between gap-5 max-[600px]:my-[22px] max-[600px]:mb-4 max-[600px]:flex-col max-[600px]:items-start">
         <div>
-          <div className="eyebrow">
-            <span className="eyebrow-line" />A LITTLE PRACTICE, OFTEN
+          <div className="flex items-center gap-[9px] text-[10px] font-bold tracking-[1.6px] text-[#93765e]">
+            <span className="h-px w-5 bg-[#a4866c]" />A LITTLE PRACTICE, OFTEN
           </div>
-          <h1>
-            Build your <em>music routine.</em>
+          <h1 className="my-[12px] mb-[7px] font-display text-[clamp(29px,4vw,42px)] font-bold leading-[1.12] tracking-[-1.8px] text-[#30251f] max-[600px]:text-[31px]">
+            Build your <em className="font-medium not-italic text-[#9a6d4c]">music routine.</em>
           </h1>
-          <p>
+          <p className="m-0 text-sm text-[#958678] max-[600px]:text-xs max-[600px]:leading-[1.5]">
             Plan guitar, vocals, and theory sessions. Add your own lesson links
             and mark each practice done.
           </p>
         </div>
-        <button className="practice-primary" onClick={() => newRoutine()}>
+        <button className="flex h-[42px] cursor-pointer items-center justify-center gap-[7px] whitespace-nowrap rounded-lg border-0 bg-[#725039] px-4 text-xs font-semibold text-white hover:bg-[#593d29] max-[600px]:w-full" onClick={() => newRoutine()}>
           <Plus size={16} /> Add routine
         </button>
       </section>
-      <section className="learn-stats">
-        <article>
-          <span>SESSIONS PLANNED</span>
-          <b>{weekEvents.length}</b>
-          <small>This week</small>
+      <section className="mb-[15px] grid grid-cols-4 gap-3 max-[900px]:grid-cols-2 max-[600px]:gap-2">
+        <article className="flex min-h-[100px] flex-col gap-1 rounded-[10px] border border-[#ece7e0] border-t-[3px] border-t-[#a87b59] bg-white px-4 py-[14px] shadow-[0_5px_16px_#49341b08] max-[600px]:min-h-[88px] max-[600px]:p-[11px]">
+          <span className="text-[8px] font-bold tracking-[1px] text-[#97897c]">SESSIONS PLANNED</span>
+          <b className="font-display text-2xl leading-[1.1] text-[#48382b]">{weekEvents.length}</b>
+          <small className="text-[10px] text-[#a2968b]">This week</small>
         </article>
-        <article>
-          <span>MINUTES ON THE PLAN</span>
-          <b>
+        <article className="flex min-h-[100px] flex-col gap-1 rounded-[10px] border border-[#ece7e0] border-t-[3px] border-t-[#d39b5c] bg-white px-4 py-[14px] shadow-[0_5px_16px_#49341b08] max-[600px]:min-h-[88px] max-[600px]:p-[11px]">
+          <span className="text-[8px] font-bold tracking-[1px] text-[#97897c]">MINUTES ON THE PLAN</span>
+          <b className="font-display text-2xl leading-[1.1] text-[#48382b]">
             {plannedMinutes}
-            <i> min</i>
+            <i className="font-sans text-[11px] font-medium not-italic text-[#9d9084]"> min</i>
           </b>
-          <small>Across your weekly routine</small>
+          <small className="text-[10px] text-[#a2968b]">Across your weekly routine</small>
         </article>
-        <article className="learn-stat-done">
-          <span>SESSIONS COMPLETED</span>
-          <b>
+        <article className="flex min-h-[100px] flex-col gap-1 rounded-[10px] border border-[#ece7e0] border-t-[3px] border-t-[#729469] bg-white px-4 py-[14px] shadow-[0_5px_16px_#49341b08] max-[600px]:min-h-[88px] max-[600px]:p-[11px]">
+          <span className="text-[8px] font-bold tracking-[1px] text-[#97897c]">SESSIONS COMPLETED</span>
+          <b className="font-display text-2xl leading-[1.1] text-[#48382b]">
             {completeCount}
-            <i> / {weekEvents.length}</i>
+            <i className="font-sans text-[11px] font-medium not-italic text-[#9d9084]"> / {weekEvents.length}</i>
           </b>
-          <small>{doneMinutes} minutes checked off</small>
+          <small className="text-[10px] text-[#a2968b]">{doneMinutes} minutes checked off</small>
         </article>
-        <article className="learn-stat-tip">
-          <span>MAKE IT A HABIT</span>
-          <b>
+        <article className="flex min-h-[100px] flex-col gap-1 rounded-[10px] border border-[#ece7e0] border-t-[3px] border-t-[#907eb0] bg-white px-4 py-[14px] shadow-[0_5px_16px_#49341b08] max-[600px]:min-h-[88px] max-[600px]:p-[11px]">
+          <span className="text-[8px] font-bold tracking-[1px] text-[#97897c]">MAKE IT A HABIT</span>
+          <b className="font-display text-2xl leading-[1.1] text-[#48382b]">
             {routines.length
               ? `${routines.length} routine${routines.length === 1 ? "" : "s"}`
               : "Start small"}
           </b>
-          <small>
+          <small className="text-[10px] text-[#a2968b]">
             {routines.length
               ? "Your weekly rhythm"
               : "Try a short guitar or vocal block"}
           </small>
         </article>
       </section>
-      <section className="learning-calendar">
-        <div className="calendar-toolbar">
-          <div className="calendar-title">
-            <span className="calendar-icon">
+      <section className="rounded-[11px] border border-[#ece7e0] bg-white shadow-[0_5px_18px_#49341b08]">
+        <div className="flex min-h-[70px] items-center justify-between gap-3 border-b border-[#f0ece7] px-4 py-[13px] max-[600px]:flex-col max-[600px]:items-start">
+          <div className="flex items-center gap-[11px]">
+            <span className="grid h-9 w-9 place-items-center rounded-[9px] bg-[#f5eee7] text-[#856044]">
               <CalendarDays size={18} />
             </span>
             <div>
-              <h2>{periodLabel}</h2>
-              <p>
+              <h2 className="m-0 font-display text-[15px] font-bold text-[#4b392b]">{periodLabel}</h2>
+              <p className="mt-1 mb-0 text-[10px] text-[#a0958a]">
                 {view === "week"
                   ? "Your weekly learning schedule"
                   : "A month at a glance"}
               </p>
             </div>
           </div>
-          <div className="calendar-actions">
-            <div className="view-toggle">
+          <div className="flex items-center gap-1.5 max-[600px]:w-full">
+            <div className="mr-[5px] flex rounded-[7px] bg-[#f7f4f0] p-[3px] max-[600px]:mr-auto">
               <button
-                className={view === "week" ? "active" : ""}
+                className={`h-[29px] cursor-pointer rounded-[5px] border-0 bg-transparent px-[9px] font-sans text-[10px] text-[#887665] ${view === "week" ? "bg-white text-[#664832] shadow-[0_1px_4px_#28180e12]" : ""}`}
                 onClick={() => setView("week")}
               >
                 Week
               </button>
               <button
-                className={view === "month" ? "active" : ""}
+                className={`h-[29px] cursor-pointer rounded-[5px] border-0 bg-transparent px-[9px] font-sans text-[10px] text-[#887665] ${view === "month" ? "bg-white text-[#664832] shadow-[0_1px_4px_#28180e12]" : ""}`}
                 onClick={() => setView("month")}
               >
                 Month
               </button>
             </div>
-            <button className="calendar-today" onClick={() => setOffset(0)}>
+            <button className="h-[29px] cursor-pointer rounded-[5px] border border-[#ece6df] bg-white px-[9px] font-sans text-[10px] text-[#887665] hover:bg-[#faf7f3]" onClick={() => setOffset(0)}>
               Today
             </button>
             <button
-              className="calendar-arrow"
+              className="grid h-[29px] w-[29px] cursor-pointer place-items-center rounded-[5px] border border-[#ece6df] bg-white p-0 text-[#887665] hover:bg-[#faf7f3]"
               aria-label="Previous"
               onClick={() => setOffset((current) => current - 1)}
             >
               <ChevronLeft size={17} />
             </button>
             <button
-              className="calendar-arrow"
+              className="grid h-[29px] w-[29px] cursor-pointer place-items-center rounded-[5px] border border-[#ece6df] bg-white p-0 text-[#887665] hover:bg-[#faf7f3]"
               aria-label="Next"
               onClick={() => setOffset((current) => current + 1)}
             >
@@ -334,25 +345,25 @@ export default function LearnPlanner() {
           </div>
         </div>
         {view === "week" ? (
-          <div className="week-grid">
+          <div className="grid min-h-[257px] grid-cols-7 max-[900px]:grid-cols-4 max-[600px]:grid-cols-2">
             {days.map((date, i) => {
               const scheduled = routines.filter((r) => r.days?.includes(i));
               const isToday = keyOf(date) === today();
               return (
                 <section
-                  className={`week-day ${isToday ? "is-today" : ""}`}
+                  className={`min-w-0 border-r border-[#f0ece7] max-[900px]:min-h-[170px] max-[900px]:nth-[4]:border-r-0 max-[900px]:nth-[n+5]:border-t max-[900px]:nth-[n+5]:border-[#f0ece7] max-[600px]:min-h-[140px] max-[600px]:nth-[2n]:border-r-0 max-[600px]:nth-[4]:border-r max-[600px]:nth-[3]:border-t max-[600px]:nth-[3]:border-[#f0ece7] max-[600px]:nth-[4]:border-t max-[600px]:nth-[4]:border-[#f0ece7] ${isToday ? "" : ""}`}
                   key={keyOf(date)}
                 >
-                  <header>
-                    <span>{WEEK[i]}</span>
-                    <b>{date.getDate()}</b>
+                  <header className={`flex h-14 items-center justify-center gap-2 border-b border-[#f0ece7] text-[#a09488] ${isToday ? "text-[#896447]" : ""}`}>
+                    <span className={`text-[10px] ${isToday ? "font-bold" : ""}`}>{WEEK[i]}</span>
+                    <b className={`grid h-[27px] w-[27px] place-items-center rounded-full font-sans text-xs font-semibold text-[#65503d] ${isToday ? "bg-[#76533b] text-white" : ""}`}>{date.getDate()}</b>
                   </header>
-                  <div className="day-routines">
+                  <div className="flex flex-col gap-1.5 p-[7px] max-[600px]:p-[5px]">
                     {scheduled.length ? (
                       scheduled.map((r) => eventCard(r, date))
                     ) : (
                       <button
-                        className="day-add"
+                        className="flex h-[27px] w-full cursor-pointer items-center justify-center gap-1 rounded-[5px] border border-dashed border-[#e9e1d8] bg-white font-sans text-[9px] text-[#a18e7d] hover:border-[#b39475] hover:text-[#79583b]"
                         onClick={() => {
                           setDraft({
                             ...defaultDraft(i === 6 ? "Vocals" : "Guitar"),
@@ -371,13 +382,13 @@ export default function LearnPlanner() {
             })}
           </div>
         ) : (
-          <div className="month-grid">
-            <div className="month-weekdays">
+          <div className="px-[14px] pb-[14px] max-[600px]:px-[6px] max-[600px]:pb-2">
+            <div className="grid grid-cols-7">
               {WEEK.map((d) => (
-                <span key={d}>{d}</span>
+                <span className="py-[11px] text-center text-[9px] font-bold text-[#9f9387] max-[600px]:text-[8px]" key={d}>{d}</span>
               ))}
             </div>
-            <div className="month-days">
+            <div className="grid grid-cols-7">
               {monthDays.map((date) => {
                 const inMonth = date.getMonth() === anchor.getMonth(),
                   scheduled = routines.filter((r) =>
@@ -385,12 +396,13 @@ export default function LearnPlanner() {
                   );
                 return (
                   <section
-                    className={`month-day ${inMonth ? "" : "outside"} ${keyOf(date) === today() ? "is-today" : ""}`}
+                    className={`relative -ml-px -mt-px min-h-[76px] overflow-hidden border border-[#f0ece7] p-[5px] max-[600px]:min-h-[54px] max-[600px]:p-[3px] ${inMonth ? "" : "bg-[#fbfaf8] text-[#b9b0a5]"}`}
                     key={keyOf(date)}
                   >
-                    <header>
-                      <span>{date.getDate()}</span>
+                    <header className="flex h-[19px] items-center justify-between">
+                      <span className={`text-[9px] text-[#78695a] ${keyOf(date) === today() ? "grid h-[18px] w-[18px] place-items-center rounded-full bg-[#76533b] text-white" : ""}`}>{date.getDate()}</span>
                       <button
+                        className="grid h-[18px] w-[18px] cursor-pointer place-items-center rounded border-0 bg-transparent text-[#a28e7a] hover:bg-[#f3ece4]"
                         aria-label={`Add routine on ${dateLabel(date)}`}
                         onClick={() => {
                           setDraft({
@@ -406,7 +418,7 @@ export default function LearnPlanner() {
                     </header>
                     {scheduled.slice(0, 3).map((r) => eventCard(r, date, true))}
                     {scheduled.length > 3 && (
-                      <small className="more-routines">
+                      <small className="text-[8px] text-[#a18f7b]">
                         +{scheduled.length - 3} more
                       </small>
                     )}
